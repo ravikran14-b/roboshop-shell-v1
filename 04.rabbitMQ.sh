@@ -46,7 +46,7 @@ rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
 validate $? "Creating RabbitMQ user for Roboshop"
  
  else 
- echo "$(timestamp) [INFO] ==== User already exists ====" | tee -a $logs_file
+ echo "$(timestamp) [INFO] ==== User already exists...SKIPPING ====" | tee -a $logs_file
 
 
  fi
