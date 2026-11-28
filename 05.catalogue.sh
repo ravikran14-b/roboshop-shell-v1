@@ -3,7 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/shell-practice"
 logs_file="${logs_folder}/$0.log"
-
+domain_name=ravi-devops.space
 
 if [ $user_id -ne 0 ]; then
      echo "Please run the script with sudo accesss"
@@ -41,6 +41,28 @@ else
 echo "$(timestamp) [INFO] ==== User already exists... SKIPPING ====" | tee -a $logs_file
 
 fi
+
+mkdir -p /app # -p Prevents errors if the directory already exists (idempotency)
+validate $? "Creating app directory"
+
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+validate $? "Downloadting catalogue"
+
+cd /app
+unzip /tmp/catalogue.zip
+validate $? "Unzipping"
+
+npm install &>> $logs_file
+validate $? "Installing dependencies"
+
+sed -i "s/DOMAIN_NAME/$domain_name" catalogue.service
+cp catalogue.service /etc/systemd/system/catalogue.service
+
+systemctl daemon-reload
+systemctl enable catalogue
+systemctl start catalogue
+validate $? "Starting and enabling catalogue service"
+
 
 
 
