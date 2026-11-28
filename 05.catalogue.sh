@@ -4,6 +4,9 @@ user_id=$(id -u)
 logs_folder="/var/log/shell-practice"
 logs_file="${logs_folder}/$0.log"
 domain_name=ravi-devops.space
+scripts_dir=$( dirname "$(realpath "$0")")
+
+
 
 if [ $user_id -ne 0 ]; then
      echo "Please run the script with sudo accesss"
@@ -55,8 +58,10 @@ validate $? "Unzipping"
 npm install &>> $logs_file
 validate $? "Installing dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name" catalogue.service
-cp catalogue.service /etc/systemd/system/catalogue.service
+script_name=$0
+
+sed -i "s/DOMAIN_NAME/$domain_name" "$scripts_dir/catalogue.service"
+cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service
 
 systemctl daemon-reload
 systemctl enable catalogue
