@@ -33,4 +33,9 @@ systemctl enable mongod &>> $logs_file
 systemctl start mongod &>> $logs_file
 validate $? "enabling and starting mongod service"
 
+sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
+validate $? "Updating remote connections to mongoDB"
+
+systemctl retstart mongod
+validate $? "restarting mongodb service"
 
