@@ -45,6 +45,11 @@ echo "$(timestamp) [INFO] ==== User already exists... SKIPPING ====" | tee -a $l
 
 fi
 
+#adding this because if we run second time the code should not stuck and say files already exists (IDEMPOTENCY)
+rm -rf /app
+validate $? "removing old code if exists"
+
+
 mkdir -p /app # -p Prevents errors if the directory already exists (idempotency)
 validate $? "Creating app directory"
 
@@ -69,7 +74,11 @@ systemctl start catalogue
 validate $? "Starting and enabling catalogue service"
 
 
+cp "$scripts_dir/mongo.repo" /etc/systemd/system/mongo.repo
+validate $? "Adding Mongo repo"
 
+dnf install mongodb-mongosh -y
+validate $? "installing mongodb client"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" 
 echo "$(timestamp) [INFO] ==== Script complated Execution ====" | tee -a $logs_file
