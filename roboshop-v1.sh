@@ -17,7 +17,7 @@ do
     --query 'Instances[0].InstanceId' \
     --output text)
 
-echo "$instance ID = $instance_id"
+echo "$instance instance ID = $instance_id"
 
 if [ $instance != "frontend" ]; then
   IP=$(aws ec2 describe-instances \
@@ -37,7 +37,7 @@ fi
 
 aws route53 change-resource-record-sets \
   --hosted-zone-id $hosted_zone_id \
-  --change-batch '{"Changes":[{"Action":"UPSERT","ResourceRecordSet":{"Name":"://$r53_record","Type":"A","TTL":1,"ResourceRecords":[{"Value":"$IP"}]}}]}'
+  --change-batch '{"Changes":[{"Action":"UPSERT","ResourceRecordSet":{"Name":"'$r53_record'","Type":"A","TTL":1,"ResourceRecords":[{"Value":"'$IP'"}]}}]}'
 
-
+echo "updated route53 record for $instance"
 done
