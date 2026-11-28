@@ -46,7 +46,7 @@ echo "$(timestamp) [INFO] ==== User already exists... SKIPPING ====" | tee -a $l
 fi
 
 #adding this because if we run second time the code should not stuck and say files already exists (IDEMPOTENCY)
-rm -rf /app
+rm -rf /app  &>> $logs_file
 validate $? "removing old code if exists"
 
 
@@ -65,19 +65,19 @@ validate $? "Installing dependencies"
 
 script_name=$0
 
-sed -i "s/DOMAIN_NAME/$domain_name" "$scripts_dir/catalogue.service"
-cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/catalogue.service" &>> $logs_file
+cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service &>> $logs_file
 
-systemctl daemon-reload
-systemctl enable catalogue
-systemctl start catalogue
+systemctl daemon-reload &>> $logs_file
+systemctl enable catalogue &>> $logs_file
+systemctl start catalogue &>> $logs_file
 validate $? "Starting and enabling catalogue service"
 
 
-cp "$scripts_dir/mongo.repo" /etc/systemd/system/mongo.repo
+cp "$scripts_dir/mongo.repo" /etc/systemd/system/mongo.repo &>> $logs_file
 validate $? "Adding Mongo repo"
 
-dnf install mongodb-mongosh -y
+dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "installing mongodb client"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" 
