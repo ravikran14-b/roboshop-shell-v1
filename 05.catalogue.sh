@@ -47,6 +47,7 @@ fi
 
 #adding this because if we run second time the code should not stuck and say files already exists (IDEMPOTENCY)
 rm -rf /app  &>> $logs_file
+rm /tmp/catalogue.zip &>> $logs_file
 validate $? "removing old code if exists"
 
 
@@ -79,6 +80,9 @@ validate $? "Adding Mongo repo"
 
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "installing mongodb client"
+
+mongosh --host mongodb.$domain_name" </app/db/master-data.js
+validate $? "loading products"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" 
 echo "$(timestamp) [INFO] ==== Script complated Execution ====" | tee -a $logs_file
