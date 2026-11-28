@@ -38,3 +38,6 @@ validate $? "Allowing remote connections to Redis"
 systemctl enable redis &>> $logs_file
 systemctl start redis &>> $logs_file
 validate $? "Starting redis service"
+
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" 
+echo "$(timestamp) [INFO] ==== Script complated Execution ====" | tee -a $logs_file
