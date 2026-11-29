@@ -54,8 +54,8 @@ validate $? "removing old code if exists"
 mkdir -p /app # -p Prevents errors if the directory already exists (idempotency)
 validate $? "Creating app directory"
 
-curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/payment-v4.zip
-validate $? "Downloadting cart"
+curl -L -o /tmp/payment.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/payment-v4.zip
+validate $? "Downloadting payment"
 
 cd /app
 unzip /tmp/payment.zip
