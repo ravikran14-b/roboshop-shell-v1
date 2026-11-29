@@ -81,7 +81,7 @@ validate $? "Adding Mongo repo"
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "installing mongodb client"
 
-Product_count= $(mongosh --host mongodb.$domain_name --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()')
+Product_count=$(mongosh --host mongodb.$domain_name --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()')
 validate $? "Connecting to Mongodb"
 if [ $product_count = 0 ]; then
 mongosh --host "mongodb.$domain_name" </app/db/master-data.js
