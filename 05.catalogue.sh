@@ -83,11 +83,16 @@ validate $? "installing mongodb client"
 
 Product_count=$(mongosh --host mongodb.$domain_name --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()')
 validate $? "Connecting to Mongodb"
+
 if [ $product_count = 0 ]; then
+
 mongosh --host "mongodb.$domain_name" </app/db/master-data.js
 validate $? "loading products"
+
 else
+
 echo "$(timestamp) [INFO] ==== Products are already loaded.. SKIPPING ====" | tee -a $logs_file
+
 fi
 
 systemctl restart catalogue &>> $logs_file
