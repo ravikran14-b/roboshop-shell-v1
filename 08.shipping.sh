@@ -82,7 +82,7 @@ validate $? "Moving shipping.jar file"
 script_name=$0
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/shipping.service" &>> $logs_file
-cp "$scripts_dir/cart.service" /etc/systemd/system/shipping.service &>> $logs_file
+cp "$scripts_dir/shipping.service" /etc/systemd/system/shipping.service &>> $logs_file
 
 dnf install mysql -y &>> $logs_file
 validate $? "Installing my SQL client"
