@@ -47,7 +47,7 @@ fi
 
 #adding this because if we run second time the code should not stuck and say files already exists (IDEMPOTENCY)
 rm -rf /app  &>> $logs_file
-rm /tmp/user.zip &>> $logs_file
+rm -f /tmp/user.zip &>> $logs_file
 validate $? "removing old code if exists"
 
 
