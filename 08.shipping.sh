@@ -87,13 +87,25 @@ cp "$scripts_dir/cart.service" /etc/systemd/system/shipping.service &>> $logs_fi
 dnf install mysql -y &>> $logs_file
 validate $? "Installing my SQL client"
 
+count=$(mysql -h mysql.ravi-devops.space -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) AS total_rows FROM cities.cities;")
+
+#Use -z "$var" in an if‑statement to check whether a shell variable is empty
+# || - 'or'
+
+if [ -z "$count" ] || [ $count = 0 ]; then
+
 mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql &>> $logs_file
 validate $? "loading shipping data"
 
+else 
+    echo -e "$(timestamp) [INFO] Master Data already loaded.... SKIPPING"
+
+fi
 # to verify  mysql record count in table
 # mysql -h mysql.ravi-ravi-devops.space -u root -pRoboShop@1 -e "SELECT COUNT(*) AS total_rows FROM cities.cities;"
 
-
+mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql
+validate $? "Creating app user"
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable shipping &>> $logs_file
@@ -102,7 +114,7 @@ validate $? "Starting and enabling shipping service"
 
 systemctl status shipping &>> $logs_file
 systemctl restart shipping &>> $logs_file
-validate $? "restarting user service"
+validate $? "restarting/ Starting user service"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
 echo "$(timestamp) [INFO] ==== Script complated Execution ====" | tee -a $logs_file
