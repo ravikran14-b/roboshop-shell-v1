@@ -90,6 +90,10 @@ validate $? "Installing my SQL client"
 mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql &>> $logs_file
 validate $? "loading shipping data"
 
+# to verify  mysql record count in table
+# mysql -h mysql.ravi-ravi-devops.space -u root -pRoboShop@1 -e "SELECT COUNT(*) AS total_rows FROM cities.cities;"
+
+
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable shipping &>> $logs_file
