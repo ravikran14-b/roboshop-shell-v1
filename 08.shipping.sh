@@ -73,7 +73,7 @@ cd /app
 unzip /tmp/shipping.zip
 validate $? "Unzipping"
 
-mvn clean package
+mvn clean package &>> $logs_file
 validate $? "Installing dependencies"
 
 mv target/shipping.jar shipping.jar &>> $logs_file
@@ -84,10 +84,10 @@ script_name=$0
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/shipping.service" &>> $logs_file
 cp "$scripts_dir/cart.service" /etc/systemd/system/shipping.service &>> $logs_file
 
-dnf install mysql -y
+dnf install mysql -y &>> $logs_file
 validate $? "Installing my SQL client"
 
-mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql
+mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql &>> $logs_file
 validate $? "loading shipping data"
 
 
