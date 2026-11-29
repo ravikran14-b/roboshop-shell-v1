@@ -81,8 +81,8 @@ validate $? "Adding Mongo repo"
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "installing mongodb client"
 
-mongosh --host mongodb.$domain_name" </app/db/master-data.js
+mongosh --host "mongodb.$domain_name" </app/db/master-data.js
 validate $? "loading products"
 
-echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" 
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
 echo "$(timestamp) [INFO] ==== Script complated Execution ====" | tee -a $logs_file
